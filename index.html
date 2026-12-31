@@ -1,216 +1,246 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ARCONEZ | ℤ</title>
-  <style>
-    :root {
-      --bg-color: #000;
-      --container-bg: #0a0a0a;
-      --border-color: #008000;
-      --text-color: white;
-      --button-bg: #002200;
-      --button-hover: #004400;
-      --button-text: #00cc00;
-    }
-
-    body {
-      margin: 0;
-      background-color: var(--bg-color);
-      font-family: 'Arial', sans-serif;
-      color: var(--text-color);
-      transition: background 0.3s, color 0.3s;
-    }
-
-    .fade-in {
-      animation: fadeIn 1s ease-in;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .theme-toggle {
-      position: fixed;
-      top: 10px;
-      left: 10px;
-      background-color: var(--container-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 6px;
-      cursor: pointer;
-      z-index: 1000;
-      width: 48px;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .theme-toggle img {
-      width: 28px;
-      height: 28px;
-      transition: transform 0.3s;
-    }
-
-    .header-image {
-      width: 150px;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 2px solid var(--border-color);
-      display: block;
-      margin: 20px auto;
-    }
-
-    .container {
-      max-width: 500px;
-      margin: 10px auto;
-      background-color: var(--container-bg);
-      border: 1px solid var(--border-color);
-      padding: 20px;
-      border-radius: 10px;
-      transition: background 0.3s, border 0.3s;
-    }
-
-    .title {
-      font-size: 32px;
-      text-align: center;
-      font-weight: bold;
-      color: var(--border-color);
-      margin-bottom: 10px;
-      font-family: 'Courier New', monospace;
-    }
-
-    .divider {
-      height: 1px;
-      background-color: var(--border-color);
-      margin: 10px 0 20px;
-    }
-
-    .link-block {
-      display: flex;
-      flex-direction: row-reverse;
-      justify-content: space-between;
-      align-items: center;
-      background-color: var(--button-bg);
-      padding: 10px;
-      margin-bottom: 15px;
-      border-radius: 8px;
-      transition: background 0.3s, transform 0.1s;
-      border: 1px solid #004400;
-      text-decoration: none;
-    }
-
-    .link-block:hover {
-      background-color: var(--button-hover);
-    }
-
-    .link-block:active {
-      transform: scale(0.95);
-    }
-
-    .link-block img {
-      width: 40px;
-      height: 40px;
-      margin-left: 10px;
-    }
-
-    .link-block span {
-      color: var(--button-text);
-      font-size: 18px;
-      font-weight: bold;
-    }
-
-    @media (max-width: 600px) {
-      .container {
-        margin: 10px;
-        padding: 15px;
-      }
-
-      .title {
-        font-size: 24px;
-      }
-
-      .link-block span {
-        font-size: 16px;
-      }
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أنمي بارتي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Cairo,Tahoma,sans-serif;background:radial-gradient(circle at 80% 0,#3b1780,transparent 45%),#0c0720;color:#f6f1ff;min-height:100vh;padding:14px;max-width:860px;margin:auto;text-align:center}
+h1,h3{color:#c4a0ff;margin:10px}
+button,input{font:inherit;color:inherit;background:#21164a;border:2px solid #4a2f95;border-radius:14px;padding:10px 16px;max-width:100%}button{cursor:pointer}button:hover{border-color:#c4a0ff}button:active{transform:scale(.95)}
+.pri{background:#7c3aed;border-color:#a978ff;font-weight:800}
+.card{background:#150e33;border:2px solid #35226e;border-radius:22px;padding:18px;margin:10px 0;animation:p .25s}@keyframes p{from{opacity:0;transform:scale(.97)}}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px}
+.big{font-size:28px;font-weight:800;margin:10px 0;white-space:pre-line;overflow-wrap:anywhere}
+.chip{background:#2a1b5c;border-radius:20px;padding:4px 12px}
+.toast{position:fixed;bottom:20px;right:20px;left:20px;background:#7c3aed;padding:10px;border-radius:12px;z-index:9}
+canvas{width:100%;max-width:440px;aspect-ratio:1;background:#fff;border-radius:16px;touch-action:none}
+</style>
 </head>
-<body class="fade-in">
+<body>
+<h1>🎉 أنمي بارتي</h1>
+<div id="bar" class="row"></div>
+<main id="v"></main>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),rnd=a=>a[Math.random()*a.length|0],mix=a=>[...a].sort(()=>Math.random()-.5);
+const norm=s=>String(s).trim().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/\s+/g,' ');
+function el(tag,text='',cls='',box){const e=document.createElement(tag);e.textContent=text;e.className=cls;if(box)box.append(e);return e}
+const btn=(t,box,f,cls)=>{const b=el('button',t,cls,box);b.onclick=f;return b};
+const row=c=>el('div','','row',c);
+function toast(t){const e=el('div',t,'toast',document.body);setTimeout(()=>e.remove(),2500)}
+function clear(){$('v').textContent='';return el('div','','card',$('v'))}
+function bar(sc=[]){$('bar').textContent='';sc.forEach(([n,s])=>el('span',n+': '+s,'chip',$('bar')))}
 
-  <!-- زر تغيير الثيم -->
-  <button class="theme-toggle" onclick="toggleTheme()">
-    <img id="theme-icon" src="https://cdn-icons-png.flaticon.com/512/869/869869.png" alt="Theme Icon">
-  </button>
+let host=false,peer,conn,code,me='',P=[],busy=false,R=0,timer,pend,gone,drawer,tick,later,cv;
+const PRE='animeparty-x7-';
 
-  <!-- صورة الهيدر -->
-  <img src="https://i.postimg.cc/vZN1dD9r/Untitled90-20251013041959.png" alt="AR Image" class="header-image fade-in">
+/* ===== الدخول والغرف ===== */
+function start(){
+ host=false;conn=null;clearInterval(tick);bar();
+ const c=clear(),n=el('input','','',row(c));n.placeholder='اكتب اسمك';n.maxLength=14;try{n.value=localStorage.apName||''}catch(e){}
+ const r=row(c),k=el('input','','',r);k.placeholder='رمز الغرفة';k.inputMode='numeric';k.value=location.hash.slice(1);
+ const ready=()=>{me=n.value.trim();if(!me)return toast('اكتب اسمك أولاً');if(!window.Peer)return toast('تأكد من الإنترنت وحدّث الصفحة');try{localStorage.apName=me}catch(e){}if(peer)peer.destroy();return true};
+ btn('دخول الغرفة',r,()=>ready()&&join(norm(k.value)),'pri');
+ btn('✨ أنشئ غرفة جديدة',row(c),()=>ready()&&create());
+}
+function create(){
+ code=String(10000+Math.random()*90000|0);peer=new Peer(PRE+code);
+ peer.on('open',()=>{if(host)return;host=true;P=[{id:'h',n:me,s:0}];lobby()});
+ peer.on('connection',c=>{
+  c.on('data',m=>{
+   if(m.t!=='join')return onMsg(c.peer,m);
+   let n=String(m.n).slice(0,14);while(P.some(p=>p.n===n))n+='*';
+   const p={id:c.peer,n,s:0,c};P.push(p);
+   busy?send(p,{t:'s',h:'أهلاً! ستنضم مع السؤال القادم'}):lobby()});
+  c.on('close',()=>drop(c.peer))});
+ peer.on('disconnected',()=>setTimeout(()=>peer.destroyed||peer.reconnect(),2000));
+ peer.on('error',e=>{if(e.type==='unavailable-id'&&!host){peer.destroy();create()}else toast('مشكلة اتصال: '+e.type)});
+}
+function join(k){
+ conn=null;toast('جارٍ الاتصال…');peer=new Peer();
+ peer.on('open',()=>{if(conn)return;
+  conn=peer.connect(PRE+k,{reliable:true,serialization:'json'});
+  conn.on('open',()=>conn.send({t:'join',n:me}));
+  conn.on('data',handle);
+  conn.on('close',()=>{toast('انقطع الاتصال بالغرفة');start()})});
+ peer.on('error',e=>toast(e.type==='peer-unavailable'?'لا توجد غرفة بهذا الرمز':'مشكلة اتصال: '+e.type));
+ setTimeout(()=>{if(!host&&conn&&!conn.open)toast('تعذر الاتصال، جرّب شبكة أخرى')},12000);
+}
+const send=(p,m)=>{if(p.id==='h')handle(m);else if(p.c.open)p.c.send(m)};
+const toHost=m=>host?onMsg('h',m):conn&&conn.open&&conn.send(m);
+function onMsg(id,m){if(m.t==='act')pend&&pend(id,m.r,m.v);else if(m.t==='line'&&id===drawer)P.forEach(p=>p.id!==id&&send(p,m))}
+function handle(m){if(m.t==='toast')toast(m.m);else if(m.t==='line')line(m.l);else if(m.t==='lobby')room(m);else paint(m)}
+function drop(id){if(!P.some(p=>p.id===id))return;P=P.filter(p=>p.id!==id);if(busy)gone&&gone(id);else lobby()}
+function halt(){R++;clearTimeout(timer);pend=gone=drawer=null;busy=false}
+function lobby(){halt();const m={t:'lobby',code,pl:P.map(p=>[p.n,p.s])};P.forEach(p=>send(p,m))}
+function room(m){
+ clearInterval(tick);clearTimeout(later);cv=null;bar();
+ const c=clear();el('p','رمز الغرفة','',c);el('div',m.code,'big',c).style.letterSpacing='8px';
+ btn('📋 نسخ رابط الدعوة',c,()=>{const u=location.href.split('#')[0]+'#'+m.code;navigator.clipboard?.writeText(u).then(()=>toast('تم النسخ'),()=>toast(u))});
+ const r=row(c);
+ m.pl.forEach(([n,s],i)=>{const e=el('span',(i?'':'👑 ')+n+' ('+s+')','chip',r);if(host&&i)e.onclick=()=>{if(confirm('طرد '+n+'؟')){const p=P[i];p.c.close();drop(p.id)}}});
+ if(!host)return el('p','⏳ صاحب الغرفة يختار اللعبة…','',c);
+ el('p','اختر لعبة، وأبقِ هذه الصفحة مفتوحة طوال اللعب','',c);
+ btn('تصفير النقاط',c,()=>{P.forEach(p=>p.s=0);lobby()});
+ for(const[cat,list]of Object.entries(GAMES)){el('h3',cat,'',c);const g=el('div','','grid',c);for(const[t,f]of Object.entries(list))btn(t,g,()=>run(f))}
+}
 
-  <!-- الإطار الرئيسي -->
-  <div class="container fade-in">
-    <div class="title">𝔸𝑹𝐶𝑶𝑁𝐄 | ℤ</div>
-    <div class="divider"></div>
+/* ===== شاشة اللاعب ===== */
+function paint(m){
+ clearInterval(tick);clearTimeout(later);cv=null;bar(m.sc);
+ const c=clear();el('h2',m.h,'',c);const t=el('div','','',c);
+ if(m.x)el('div',m.x,'big',c);if(m.s)el('p',m.s,'',c);
+ if(m.pad)pad(c,m.pad===2);
+ const r=row(c),act=v=>toHost({t:'act',r:m.r,v});
+ (m.o||[]).forEach(o=>btn(o,r,()=>act(o)));
+ if(m.in){const i=el('input','','',r);i.placeholder='اكتب هنا';i.maxLength=60;const go=()=>{const v=i.value.trim();if(v){i.value='';act(v)}};btn('إرسال',r,go,'pri');i.onkeydown=e=>e.key==='Enter'&&go()}
+ if(m.react){let s=0;const b=btn('انتظر…',r,()=>act(s?Date.now()-s:9999),'big');later=setTimeout(()=>{s=Date.now();b.textContent='اضغط الآن!';b.style.background='#16a34a'},m.react)}
+ if(m.tap){let n=0;const b=btn('👆 0',r,()=>{n++;b.textContent='👆 '+n},'big pri');later=setTimeout(()=>act(n),m.tap*1000)}
+ if(m.sec){let s=m.sec;const f=()=>t.textContent='⏳ '+s;f();tick=setInterval(()=>{if(s>0)s--;f()},1000)}
+ if(host)btn('🏠 العودة للغرفة',row(c),lobby);
+}
+function line(l){if(!cv)return;const g=cv.getContext('2d');if(!l)return g.clearRect(0,0,500,500);g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(l[0],l[1]);g.lineTo(l[2],l[3]);g.stroke()}
+function pad(c,draw){
+ cv=el('canvas','','',c);cv.width=cv.height=500;if(!draw)return;
+ let a;const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*500/r.width|0,(e.clientY-r.top)*500/r.height|0]};
+ cv.onpointerdown=e=>{a=pt(e);cv.setPointerCapture(e.pointerId)};
+ cv.onpointermove=e=>{if(!a)return;const b=pt(e),l=[...a,...b];line(l);toHost({t:'line',l});a=b};
+ cv.onpointerup=cv.onpointercancel=()=>a=null;
+ btn('🧹 مسح',row(c),()=>{line();toHost({t:'line'})});
+}
 
-    <!-- روابط التواصل -->
-    <a href="https://discord.gg/dNCNpYWB6R" target="_blank" class="link-block fade-in">
-      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111370.png" alt="Discord">
-      <span>Discord</span>
-    </a>
+/* ===== محرك اللعب (على جهاز صاحب الغرفة) ===== */
+const rank=()=>[...P].sort((a,b)=>b.s-a.s).map(p=>[p.n,p.s]);
+const add=(id,n)=>{const p=P.find(p=>p.id===id);if(p)p.s+=n};
+function ask(view,sec,{who=P,test,first}={}){return new Promise(done=>{
+ const r=++R,a=[];let w=[...who];
+ const end=()=>{if(r!==R)return;R++;clearTimeout(timer);pend=gone=null;done(a)};
+ const full=()=>w.every(p=>a.some(x=>x.id===p.id))&&end();
+ pend=(id,k,v)=>{const p=w.find(p=>p.id===id);if(k!==r||!p||a.some(x=>x.id===id))return;
+  if(test&&!test(v))return send(p,{t:'toast',m:'❌ حاول مرة ثانية'});
+  a.push({id,v,p});if(first)return end();
+  send(p,{t:'s',h:'✅ وصلت إجابتك',x:view(p).x,s:'انتظر البقية…',sc:rank()});full()};
+ gone=id=>{w=w.filter(p=>p.id!==id);full()};
+ timer=setTimeout(end,sec*1000);
+ const sc=rank();P.forEach(p=>send(p,{t:'s',r,sec,sc,...view(p)}));
+})}
+function show(h,x,s=4){const sc=rank();P.forEach(p=>send(p,{t:'s',h,x,sc}));return new Promise(d=>timer=setTimeout(d,s*1000))}
+async function run(f){
+ const min=f.min||2;if(P.length<min)return toast('تحتاج '+min+' لاعبين على الأقل');
+ busy=true;await f();
+ show('🏆 انتهت اللعبة',rank().map(([n,s],i)=>(['🥇','🥈','🥉'][i]||'🎮')+' '+n+': '+s).join('\n'));
+}
+const some=(s,n)=>mix(s.split(';')).slice(0,n);
+const tally=a=>a.reduce((t,x)=>(t[x.v]=(t[x.v]||0)+1,t),Object.create(null));
+const names=(a,f=x=>x.p.n+': '+x.v)=>a.map(f).join('\n')||'لا أحد';
 
-    <a href="https://youtube.com/@arcone-z?si=SA17b29hY8xZf2h_" target="_blank" class="link-block fade-in">
-      <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
-      <span>YouTube</span>
-    </a>
+/* ===== البيانات ===== */
+const CH='ناروتو,ساسكي,ساكورا,كاكاشي,إيتاتشي,لوفي,زورو,نامي,سانجي,شانكس,غوجو,سوكونا,يوجي,ميغومي,ليفاي,إيرين,ميكاسا,تانجيرو,نيزوكو,زينيتسو,غوكو,فيجيتا,إيتشيغو,كيلوا,غون,هيسوكا,لايت,سايتاما,ديكو,ناتسو'.split(',');
+const long=()=>rnd(CH.filter(c=>c.length>3));
+const WY='قوة من تختار؟|غوجو|سوكونا;أين تعيش؟|عالم ناروتو|عالم ون بيس;ماذا تملك؟|دفتر الموت|فاكهة شيطان;من صديقك؟|لوفي|ليفاي;من الأقوى برأيك؟|غوكو|سايتاما;ما أفضل قدرة؟|الطيران|الاختفاء|إيقاف الزمن';
 
-    <a href="https://www.instagram.com/arcone_.z?igsh=MTdxZ25hdXhhbGw5Ng==" target="_blank" class="link-block fade-in">
-      <img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" alt="Instagram">
-      <span>Instagram</span>
-    </a>
+/* ===== أنواع الألعاب ===== */
+const quiz=s=>async()=>{for(const q of some(s,6)){const[t,ok,...bad]=q.split('|'),o=mix([ok,...bad]);
+ const a=await ask(()=>({h:'اختر الإجابة',x:t,o}),20);
+ a.filter(x=>x.v===ok).forEach((x,i)=>add(x.id,100+Math.max(0,50-i*10)));await show('الإجابة الصحيحة',ok,3)}};
+const typed=make=>async()=>{for(let i=0;i<6;i++){const[q,w]=make();
+ const a=await ask(()=>({h:'أسرع إجابة صحيحة',x:q,in:1}),30,{test:v=>norm(v)===norm(w)});
+ a.forEach((x,k)=>add(x.id,Math.max(50,200-k*50)));await show('الإجابة',w,3)}};
+const clues=async()=>{for(const q of some('لوفي|قرصان|جسمه مطاطي|يرتدي قبعة قش;ناروتو|نينجا|كان منبوذاً في صغره|يحب الرامن;ليفاي|جندي ماهر|مهووس بالنظافة|من فيلق الاستطلاع;غوجو|معلم|يغطي عينيه|يستخدم اللانهاية;إل|محقق|يحب الحلويات|يطارد كيرا',4)){const[w,...h]=q.split('|');
+ for(let i=0;i<3;i++){const a=await ask(()=>({h:'خمّن الشخصية',x:'💡 '+h.slice(0,i+1).join('\n💡 '),in:1}),15,{test:v=>norm(v)===norm(w),first:true});if(a.length){add(a[0].id,300-i*100);break}}
+ await show('الشخصية',w,3)}};
+const likely=async()=>{for(const q of some('يصير شريراً في أنمي;ينام وقت المعركة الأخيرة;يصرخ باسم هجومه في الشارع;يبكي على شخصية خيالية;يشاهد 100 حلقة في يومين;يخسر أمام أضعف عدو',5)){const o=P.map(p=>p.n);
+ const a=await ask(()=>({h:'من الأكثر احتمالاً أن…',x:q,o}),25),t=tally(a),max=Math.max(0,...Object.values(t));
+ a.filter(x=>t[x.v]===max).forEach(x=>add(x.id,50));await show(q,names(o.filter(n=>t[n]),n=>n+': '+t[n]+' 🗳️'))}};
+const herd=minor=>async()=>{for(const row_ of some(WY,5)){const[q,...o]=row_.split('|');
+ const a=await ask(()=>({h:minor?'الأقلية تربح':'اختر مع الأغلبية',x:q,o}),20),t=tally(a),n=Object.values(t),best=(minor?Math.min:Math.max)(...n);
+ if(!minor||n.length>1)a.filter(x=>t[x.v]===best).forEach(x=>add(x.id,100));await show(q,o.map(k=>k+': '+(t[k]||0)).join('\n'))}};
+const predict=async()=>{for(const T of [...P]){const[q,...o]=rnd(WY.split(';')).split('|');
+ const a=await ask(p=>({h:p===T?'اختر بصدق':'توقّع اختيار '+T.n,x:q,o}),25),v=a.find(x=>x.id===T.id)?.v;
+ if(v)a.filter(x=>x.id!==T.id&&x.v===v).forEach(x=>add(x.id,100));await show('اختيار '+T.n,v||'لم يختر')}};
+const write=s=>async()=>{for(const q of some(s,3)){
+ const a=await ask(()=>({h:'اكتب أطرف إجابة',x:q,in:1}),60);if(a.length<2){await show('الإجابات غير كافية',q,2);continue}
+ const l=mix(a),v=await ask(p=>({h:'صوّت للأفضل',x:q,o:l.filter(x=>x.id!==p.id).map(x=>x.v)}),30);
+ v.forEach(x=>{const w=l.find(y=>y.v===x.v&&y.id!==x.id);if(w)add(w.id,100)});
+ await show(q,names(l,y=>y.p.n+': '+y.v+' ('+v.filter(x=>x.v===y.v).length+' 🗳️)'),7)}};
+const fib=async()=>{for(const f of some('ما اسم كلب كيبا؟|أكامارو;ما اسم والدة إيرين؟|كارلا;ما اسم سيف زورو الأبيض؟|وادو إيتشيمونجي;ما اسم والد غون؟|جين;ما اسم السفينة الثانية لقبعة القش؟|ثاوزند صني',4)){const[q,real]=f.split('|');
+ const a=await ask(()=>({h:'ألّف كذبة مقنعة',x:q,in:1}),45,{test:v=>norm(v)!==norm(real)});
+ const o=mix([...new Set([real,...a.map(x=>x.v)])]);
+ const v=await ask(p=>({h:'أيها الحقيقة؟',x:q,o:o.filter(k=>!a.some(x=>x.id===p.id&&x.v===k))}),30);
+ v.forEach(x=>{if(x.v===real)add(x.id,200);else{const w=a.find(y=>y.v===x.v);if(w)add(w.id,100)}});await show('الحقيقة',real)}};
+const unique=async()=>{for(const q of some('شخصية من ون بيس;أنمي رياضي;شخصية شعرها أبيض;تقنية قتالية;شخصية تستخدم السيف',5)){
+ const a=await ask(()=>({h:'اكتب إجابة ما تخطر على غيرك',x:q,in:1}),30),t=tally(a.map(x=>({v:norm(x.v)})));
+ a.forEach(x=>add(x.id,t[norm(x.v)]>1?30:100));await show(q,names(a),6)}};
+const dare=async()=>{for(const T of [...P]){if(!P.includes(T))continue;
+ const c=await ask(p=>({h:'دور '+T.n,o:p===T?['صراحة','تحدي']:[]}),20,{who:[T]}),k=c[0]?.v||'تحدي';
+ const q=rnd((k==='صراحة'?'من آخر شخصية حزنت عليها؟;ما الأنمي الذي تدّعي أنك شاهدته؟;من هنا يشبه شخصية شريرة؟;ما أغرب رأي أنمي عندك؟':'قلّد ضحكة شرير;دندن لحن افتتاحية أنمي;تكلم كبطل شونين 30 ثانية;اذكر 5 أنميات في 10 ثوانٍ').split(';'));
+ const v=await ask(p=>({h:T.n+': '+k,x:q,o:p===T?[]:['👍 نجح','👎 فشل']}),90,{who:P.filter(p=>p!==T)});
+ const ok=v.filter(x=>x.v==='👍 نجح').length*2>=v.length;if(ok)add(T.id,150);await show(T.n+(ok?' نجح ✅':' فشل ❌'),q,3)}};
+const spy=pair=>{const f=async()=>{
+ const[w,other]=pair?mix(rnd(['غوكو|فيجيتا','ناروتو|ساسكي','زورو|ليفاي','غوجو|كاكاشي','تانجيرو|يوجي']).split('|')):[rnd(CH),'🕵️ أنت المخادع'];
+ const S=rnd(P);
+ await ask(p=>({h:'سرّك',x:p===S?other:w,s:'كل واحد يلمّح بكلمة في ديسكورد، ثم اضغط جاهز',o:['جاهز للتصويت']}),180);
+ const v=await ask(p=>({h:'من المختلف؟',o:P.filter(q=>q!==p).map(q=>q.n)}),45),t=tally(v);
+ const caught=(t[S.n]||0)>Math.max(0,...P.filter(q=>q!==S).map(q=>t[q.n]||0));
+ if(caught)P.filter(p=>p!==S).forEach(p=>add(p.id,150));else add(S.id,300);
+ await show(caught?'🎯 انكشف!':'😈 نجا!',S.n+'\nالشخصية: '+w+(pair?'\nشخصية المختلف: '+other:''),7)};
+ f.min=3;return f};
+const giver=(how,mode,rule=()=>true)=>async()=>{for(const G of [...P]){if(!P.includes(G))continue;const w=rnd(CH);let hint='';
+ if(mode==='text'){const h=await ask(p=>p===G?{h:how,x:w,in:1}:{h:'انتظر تلميح '+G.n},45,{who:[G],test:v=>!norm(v).includes(norm(w))&&rule(v)});hint=h[0]?.v||'بدون تلميح'}
+ drawer=mode==='draw'?G.id:null;
+ const a=await ask(p=>p===G?{h:mode==='text'?'تلميحك وصل':how,x:w,pad:mode==='draw'?2:0}:{h:'خمّن شخصية '+G.n,x:hint,in:1,pad:mode==='draw'?1:0},75,{who:P.filter(p=>p!==G),test:v=>norm(v)===norm(w),first:true});
+ drawer=null;if(a.length){add(a[0].id,150);add(G.id,100)}await show('الشخصية كانت',w,3)}};
+const react=async()=>{for(let i=0;i<5;i++){const d=1500+Math.random()*4000|0;
+ const a=(await ask(()=>({h:'⚡ أسرع يد',react:d}),12)).filter(x=>x.v<9999).sort((x,y)=>x.v-y.v);
+ a.forEach((x,k)=>add(x.id,Math.max(20,150-k*40)));await show('الأسرع (بأجزاء الألف من الثانية)',names(a))}};
+const tap=async()=>{for(let i=0;i<3;i++){const a=(await ask(()=>({h:'👆 اضغط بأسرع ما تقدر',tap:8,sec:8}),12)).sort((x,y)=>y.v-x.v);
+ a.forEach((x,k)=>add(x.id,Math.max(20,150-k*40)));await show('النتيجة',names(a))}};
+const near=async()=>{for(let i=0;i<5;i++){const n=1+Math.random()*100|0,d=x=>Math.abs(norm(x.v)-n);
+ const a=(await ask(()=>({h:'🎯 خمّن رقمي (1 إلى 100)',in:1}),20,{test:v=>norm(v)>=1&&norm(v)<=100})).sort((x,y)=>d(x)-d(y));
+ if(a[0])add(a[0].id,150);await show('الرقم كان '+n,names(a))}};
+const boxes=async()=>{for(let i=0;i<5;i++){const o=['📦 ١','📦 ٢','📦 ٣','📦 ٤'],bad=rnd(o);
+ const a=await ask(()=>({h:'💣 صندوق واحد فيه قنبلة',o}),15);a.forEach(x=>add(x.id,x.v===bad?-50:100));await show('القنبلة كانت في',bad,3)}};
+const trust=async()=>{for(let i=0;i<5;i++){const o=['🤝 تعاون','🗡️ خيانة'];
+ const a=await ask(()=>({h:'تعاون أو خيانة؟',s:'الكل تعاون: +100 للجميع. خائن واحد: +300 له. أكثر من خائن: الخائن -50 والمتعاون +50',o}),25),b=a.filter(x=>x.v===o[1]);
+ if(!b.length)a.forEach(x=>add(x.id,100));else if(b.length===1)add(b[0].id,300);else a.forEach(x=>add(x.id,x.v===o[1]?-50:50));
+ await show('الخونة 🗡️',names(b,x=>x.p.n))}};
 
-    <a href="https://www.tiktok.com/@arconez?r=1&_t=ZS-910txqlQYi5" target="_blank" class="link-block fade-in">
-      <img id="tiktok-icon" src="https://cdn-icons-png.flaticon.com/512/3046/3046122.png" alt="TikTok">
-      <span>TikTok</span>
-    </a>
-  </div>
-
-  <!-- سكربت تبديل الثيم -->
-  <script>
-    const themeIcon = document.getElementById("theme-icon");
-    const tiktokIcon = document.getElementById("tiktok-icon");
-
-    function toggleTheme() {
-      const root = document.documentElement;
-      const isDark = getComputedStyle(root).getPropertyValue('--bg-color').trim() === '#000';
-
-      if (isDark) {
-        // الوضع الفاتح
-        root.style.setProperty('--bg-color', '#fff');
-        root.style.setProperty('--container-bg', '#f0f0f0');
-        root.style.setProperty('--border-color', '#008000');
-        root.style.setProperty('--text-color', '#000');
-        root.style.setProperty('--button-bg', '#e0ffe0');
-        root.style.setProperty('--button-hover', '#c0ffc0');
-        root.style.setProperty('--button-text', '#006400');
-        themeIcon.src = "https://cdn-icons-png.flaticon.com/512/1164/1164954.png"; // قمر
-        tiktokIcon.src = "https://cdn-icons-png.flaticon.com/512/3046/3046122.png";
-      } else {
-        // الوضع الداكن
-        root.style.setProperty('--bg-color', '#000');
-        root.style.setProperty('--container-bg', '#0a0a0a');
-        root.style.setProperty('--border-color', '#008000');
-        root.style.setProperty('--text-color', 'white');
-        root.style.setProperty('--button-bg', '#002200');
-        root.style.setProperty('--button-hover', '#004400');
-        root.style.setProperty('--button-text', '#00cc00');
-        themeIcon.src = "https://cdn-icons-png.flaticon.com/512/869/869869.png"; // شمس
-        tiktokIcon.src = "https://cdn-icons-png.flaticon.com/512/3046/3046122.png";
-      }
-    }
-  </script>
-
+/* ===== قائمة الألعاب (35) ===== */
+const GAMES={
+'🧠 أسئلة':{
+'🧠 معلومات':quiz('ما حلم ناروتو؟|أن يصبح الهوكاجي|ملك القراصنة|صياداً;من صاحب قبعة القش؟|لوفي|زورو|إيس;ما اسم أخت تانجيرو؟|نيزوكو|ميكاسا|هيناتا;من هو ملك اللعنات؟|سوكونا|غوجو|ماهيتو;ما اسم شينيغامي لايت؟|ريوك|ريم|غيلوس;عمّن يبحث غون؟|والده|أمه|أخيه;من أي عرق غوكو؟|السايان|الناميك|البشر'),
+'✅ صح أم خطأ':quiz('زورو يقاتل بثلاثة سيوف|صح|خطأ;سانجي هو طبيب الطاقم|خطأ|صح;كيلوا من عائلة زولديك|صح|خطأ;ساسكي من عشيرة الأوزوماكي|خطأ|صح;إيتشيغو بطل أنمي بليتش|صح|خطأ;فيجيتا أمير السايان|صح|خطأ'),
+'🌀 صاحب التقنية':quiz('الراسينغان|ناروتو|ساسكي|غوكو;الكاميهاميها|غوكو|إيتشيغو|لوفي;غيتسوغا تينشو|إيتشيغو|زورو|تانجيرو;رقصة إله النار|تانجيرو|إينوسكي|ساسكي;اللانهاية|غوجو|سوكونا|ميغومي;التشيدوري|ساسكي|غون|لوفي'),
+'📺 من أي أنمي':quiz('ليفاي|هجوم العمالقة|ديث نوت|بليتش;كيلوا|هنتر × هنتر|ناروتو|فيري تيل;ديكو|أكاديمية بطلي|ون بنش مان|هايكيو;ناتسو|فيري تيل|ون بيس|بلاك كلوفر;أستا|بلاك كلوفر|فيري تيل|بليتش;سايتاما|ون بنش مان|دراغون بول|غينتاما'),
+'👽 الدخيل':quiz('من الدخيل؟|زورو|ساسكي|ساكورا|كاكاشي;من الدخيل؟|ناروتو|لوفي|نامي|سانجي;من الدخيل؟|ليفاي|غوجو|يوجي|ميغومي;من الدخيل؟|لايت|إيرين|ميكاسا|أرمين;من الدخيل؟|غوكو|تانجيرو|نيزوكو|زينيتسو'),
+'😈 بطل أم شرير':quiz('سوكونا|شرير|بطل;فريزا|شرير|بطل;ديكو|بطل|شرير;موزان|شرير|بطل;أول مايت|بطل|شرير;ماهيتو|شرير|بطل;جيرايا|بطل|شرير'),
+'🏴 لأي فريق':quiz('إيتاتشي|الأكاتسوكي|الإسبادا|الهاشيرا;ليفاي|فيلق الاستطلاع|الشرطة العسكرية|الهاشيرا;رينغوكو|الهاشيرا|الأكاتسوكي|الإسبادا;أولكيورا|الإسبادا|الأكاتسوكي|الهاشيرا;نامي|قبعة القش|البحرية|اللحية البيضاء;كورولو|العناكب|البحرية|الهاشيرا'),
+'🗡️ صاحب السلاح':quiz('من صاحب زانغيتسو؟|إيتشيغو|زورو|تانجيرو;من يقاتل بسيفين مسننين؟|إينوسكي|زينيتسو|ليفاي;من سلاحه اليويو؟|كيلوا|غون|هيسوكا;من يقاتل بالمطرقة والمسامير؟|نوبارا|ماكي|ميكاسا;من سلاحه أوراق اللعب؟|هيسوكا|كيلوا|إل')},
+'⚡ سرعة':{
+'🔀 حروف مبعثرة':typed(()=>{const w=long();return[mix([...w]).join(' '),w]}),
+'🔁 الاسم المقلوب':typed(()=>{const w=long();return['بالمقلوب: '+[...w].reverse().join(' '),w]}),
+'🕳️ حروف ناقصة':typed(()=>{const w=long();return[[...w].map((c,i)=>i%2?'_':c).join(' '),w]}),
+'🍥 شخصية بالإيموجي':typed(()=>rnd([['👒🍖','لوفي'],['🍜🦊','ناروتو'],['🗡️🗡️🗡️','زورو'],['🍰🕵️','إل'],['🥦💥','ديكو'],['🧑‍🦲👊','سايتاما'],['🧹⚔️','ليفاي'],['🕶️♾️','غوجو'],['🍎👻','ريوك']])),
+'➗ حساب سريع':typed(()=>{const a=2+Math.random()*11|0,b=2+Math.random()*11|0,c=Math.random()*20|0;return['\u2066'+a+' × '+b+' + '+c+'\u2069',String(a*b+c)]}),
+'🔍 تلميحات':clues,'⚡ أسرع يد':react,'👆 سباق الضغط':tap},
+'😂 أصحاب':{
+'🫵 من الأكثر':likely,'⚖️ مع الأغلبية':herd(),'🦄 الأقلية تربح':herd(true),'🔮 توقّع صاحبك':predict,
+'✍️ أطرف اسم':write('اخترع اسماً لتقنية قتالية بالنعال;عنوان أنمي عن شخص لا يصحى من النوم;اسم لأضعف فاكهة شيطان;لقب جديد لصاحب الغرفة'),
+'💬 أطرف عذر':write('عذر البطل لتأخره عن معركة العالم;ماذا قال الشرير قبل أن يهرب؟;سبب طرد البطل من الفريق;آخر كلمة قبل امتحان النينجا'),
+'🤥 الكذبة':fib,'🦉 إجابة نادرة':unique,'🎡 صراحة أم تحدي':dare},
+'🎭 تلميح وخداع':{
+'🕵️ المخادع':spy(),'🥸 المتخفي':spy(true),
+'🙊 الوصف الأعمى':giver('صفها صوتياً بدون اسمها أو اسم الأنمي'),
+'🤸 تمثيل صامت':giver('مثّلها أمام الكاميرا بدون كلام'),
+'😀 إيموجي فقط':giver('لمّح بالإيموجي فقط','text',v=>!/[ء-يa-z]/i.test(v)),
+'☝️ كلمة واحدة':giver('لمّح بكلمة واحدة','text',v=>!v.trim().includes(' ')),
+'🎨 ارسم وخمّن':giver('ارسمها بدون كتابة','draw')},
+'🎲 حظ وذكاء':{'🎯 أقرب رقم':near,'💣 الصناديق':boxes,'🗡️ تعاون أو خيانة':trust}
+};
+window.onbeforeunload=()=>host||conn?true:undefined;
+start();
+</script>
 </body>
-  </html>
+</html>
